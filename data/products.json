@@ -1,0 +1,658 @@
+[
+  {
+    "product_id": "BP001",
+    "product_name": "Round-cap basin waste assembly",
+    "attributes": {"shape": "round", "colour": "silver"},
+    "category": "basin waste",
+    "visual_description": "A silver-coloured cylindrical drain body with a raised round cap, a circular flange and a dark ring beneath the cap. A side opening exposes a brass-coloured interior. External threads and a broad black ring are visible below.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/BP001.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "BP002",
+    "product_name": "Square-cap basin waste assembly",
+    "attributes": {"shape": "square", "colour": "silver", "finish": "reflective"},
+    "category": "basin waste",
+    "visual_description": "A broad, reflective square cap with rounded corners over a cylindrical drain body. A rectangular side opening shows a brass-coloured interior. The body has visible external threads and a flared silver-coloured lower section edged by a black ring.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/BP002.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "DH001",
+    "product_name": "Rounded control lever",
+    "attributes": {"colour": "silver", "finish": "reflective"},
+    "category": "control handle",
+    "visual_description": "A reflective silver-coloured lever projecting from a domed circular base. The base has a central hexagonal face, and the narrow lever flares slightly toward its rounded end.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/DH001.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "DH002",
+    "product_name": "Flat paddle control lever",
+    "attributes": {"type": "paddle", "colour": "silver", "finish": "reflective"},
+    "category": "control handle",
+    "visual_description": "A reflective silver-coloured handle with a broad flat paddle and rounded tip. A short curved base sits beneath one end, with a small circular opening visible on its side.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/DH002.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "HS001",
+    "product_name": "Ribbed shower hose with round fittings",
+    "attributes": {"colour": "silver"},
+    "category": "shower hose",
+    "visual_description": "A coiled silver-coloured hose with closely spaced spiral ribs. Both ends have round, open fittings. One has a textured rim and the other has a smooth collar with a dark band.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/HS001.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "HS002",
+    "product_name": "Ribbed shower hose with hexagonal fitting",
+    "attributes": {"colour": "silver"},
+    "category": "shower hose",
+    "visual_description": "A tightly coiled silver-coloured hose with prominent spiral ribs. One end has a hexagonal nut with visible internal threads. The other end has a smooth round collar with a dark band.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/HS002.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "SH001",
+    "product_name": "Round handheld shower head",
+    "attributes": {"type": "handheld", "shape": "round", "colour": "silver", "finish": "reflective"},
+    "category": "handheld shower head",
+    "visual_description": "A reflective silver-coloured handset with a tapered handle and a round grey spray face. Small pale nozzles form radial rows around a plain circular centre.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/SH001.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "SH002",
+    "product_name": "Round handheld shower head with face tab",
+    "attributes": {"type": "handheld", "shape": "round", "colour": "silver", "finish": "reflective"},
+    "category": "handheld shower head",
+    "visual_description": "A reflective silver-coloured handset with a tapered handle and a round grey spray face. Pale nozzles surround a distinct circular inner section with smaller openings. A grey teardrop-shaped tab projects from the lower edge of the face.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/SH002.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "TH001",
+    "product_name": "Curved paddle tap handle",
+    "attributes": {"type": "paddle", "colour": "silver", "finish": "reflective"},
+    "category": "tap handle",
+    "visual_description": "A reflective silver-coloured lever with a thick rounded base and a long, gently curved paddle ending in a rounded tip. A faint emblem is visible on the upper face near the base.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/TH001.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "TH002",
+    "product_name": "Single-lever basin mixer tap",
+    "attributes": {"type": "single lever", "colour": "silver", "finish": "reflective"},
+    "category": "basin mixer tap",
+    "visual_description": "A reflective silver-coloured tap shown as a complete fixture, with a cylindrical body, round foot and broad, downward-curving spout. A flat paddle lever sits on top, and a small circular inset is visible below the lever.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/TH002.jpg.jpeg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "101",
+    "product_name": "Square wall-mounted rainfall shower head",
+    "attributes": {
+      "colour": "silver",
+      "shape": "square",
+      "finish": "reflective",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A thin square spray plate on a straight wall arm, shown sending water down in parallel streams.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/101.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "102",
+    "product_name": "Round fixed head on curved arm",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A round silver-coloured head with a recessed spray face on a curved wall arm; an inset shows the spray face from below.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/102.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "103",
+    "product_name": "Slim round rainfall shower head",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A thin round silver-coloured spray disc attached to a short vertical stem, with dense streams falling straight down.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/103.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "104",
+    "product_name": "Domed round fixed shower head",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A compact round silver-coloured head with a domed back and dark spray face, angled downward from a wall connection.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/104.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "105",
+    "product_name": "Round fixed head with curved wall arm",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A round silver-coloured spray face angled into the shower from a raised curved arm with a circular wall plate.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/105.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "106",
+    "product_name": "Round rainfall head on horizontal wall arm",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A broad round silver-coloured spray plate on a wall arm that bends down above the head, shown producing a vertical curtain of water.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/106.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "107",
+    "product_name": "Dark ceiling-mounted rainfall shower head",
+    "attributes": {
+      "colour": "dark",
+      "shape": "round",
+      "type": "fixed"
+    },
+    "category": "fixed shower head",
+    "visual_description": "A dark round spray disc suspended from a vertical ceiling stem, with many downward spray streams.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/107.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "201",
+    "product_name": "Round handheld head on slide rail",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "handheld"
+    },
+    "category": "handheld shower head",
+    "visual_description": "A silver-coloured handset with a round spray face and gently curved handle, shown in a rail holder with a flexible hose.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/201.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "202",
+    "product_name": "Handheld head with pale round spray face",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "handheld"
+    },
+    "category": "handheld shower head",
+    "visual_description": "A silver-coloured handheld head with a pale round spray face, straight tapered handle and a flexible hose visible at the end.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/202.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "203",
+    "product_name": "Handheld head with broad reflective rim",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "handheld"
+    },
+    "category": "handheld shower head",
+    "visual_description": "A round silver-coloured handset with a broad polished-looking rim and densely dotted pale spray face, shown with water flowing.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/203.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "204",
+    "product_name": "Handheld head with dark spray face",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "handheld"
+    },
+    "category": "handheld shower head",
+    "visual_description": "A round dark spray face with concentric rows of pale nozzles, a reflective outer rim and a flat-sided silver-coloured handle.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/204.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "205",
+    "product_name": "Round handheld head on rail-mounted holder",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective",
+      "type": "handheld"
+    },
+    "category": "handheld shower head",
+    "visual_description": "A silver-coloured handset with a round spray face and slim handle, angled out from a rail holder while spraying.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/205.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "301",
+    "product_name": "Angular waterfall basin tap",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A reflective silver-coloured tap with an angular upright body, flat lever and open rectangular spout producing a sheet of water.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/301.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "302",
+    "product_name": "Cylindrical basin tap with angular lever",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A reflective silver-coloured tap on a rounded upright body with a short angular spout and a narrow lever above it.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/302.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "303",
+    "product_name": "Square-bodied waterfall basin tap",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A reflective silver-coloured tap with a square base, straight upright body and open projecting spout shown pouring into a basin.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/303.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "304",
+    "product_name": "Cylindrical basin tap with broad curved spout",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A silver-coloured tap with a round body and foot, a flat top lever and a broad polished-looking spout projecting over the basin.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/304.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "305",
+    "product_name": "Cylindrical basin tap with slim spout",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A reflective silver-coloured tap with a rounded upright body, flat top lever and a slim rounded spout extending over the basin.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/305.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "306",
+    "product_name": "Basin tap with broad flat spout",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A reflective silver-coloured tap with a slim cylindrical body, paddle lever and wide flattened spout with a rounded tip.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/306.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "307",
+    "product_name": "Tall cylindrical vessel-basin tap",
+    "attributes": {
+      "colour": "silver",
+      "type": "single lever"
+    },
+    "category": "basin mixer tap",
+    "visual_description": "A tall silver-coloured cylindrical tap beside a countertop bowl, with a horizontal cylindrical spout and a small straight top lever.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/307.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "401",
+    "product_name": "Bath tap set with high curved spout",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective"
+    },
+    "category": "bath tap",
+    "visual_description": "A reflective silver-coloured bath-rim tap set with a tall arched spout and separate controls on either side.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/401.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "402",
+    "product_name": "Single-lever bath tap with auxiliary control",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective"
+    },
+    "category": "bath tap",
+    "visual_description": "A reflective silver-coloured bath-rim fixture with a broad spout, a flat lever and a small separate cylindrical control on the body.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/402.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "405",
+    "product_name": "Twin-lever bath tap with flexible hose",
+    "attributes": {
+      "colour": "silver",
+      "finish": "reflective"
+    },
+    "category": "bath tap",
+    "visual_description": "A reflective silver-coloured bath-rim fixture with two upright lever controls, a central projecting spout and a flexible hose below.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/405.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "501",
+    "product_name": "Ribbed shower hose in loose loop",
+    "attributes": {
+      "colour": "silver"
+    },
+    "category": "shower hose",
+    "visual_description": "A reflective silver-coloured ribbed hose arranged in a loose loop with one end upright and the other turned inward.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/501.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "502",
+    "product_name": "Tightly coiled ribbed shower hose",
+    "attributes": {
+      "colour": "silver"
+    },
+    "category": "shower hose",
+    "visual_description": "A silver-coloured hose with pronounced spiral ribs and two open fittings, one shorter and one visibly tapered.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/502.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "503",
+    "product_name": "Compact coil shower hose",
+    "attributes": {
+      "colour": "silver"
+    },
+    "category": "shower hose",
+    "visual_description": "A silver-coloured ribbed hose in a compact round coil, with short lengths extending from both sides toward the fittings.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/503.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "504",
+    "product_name": "Ribbed shower hose with projecting ends",
+    "attributes": {
+      "colour": "silver"
+    },
+    "category": "shower hose",
+    "visual_description": "A reflective silver-coloured ribbed hose coiled loosely, with both open end fittings projecting forward.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/504.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "505",
+    "product_name": "Ribbed shower hose with adjacent fittings",
+    "attributes": {
+      "colour": "silver"
+    },
+    "category": "shower hose",
+    "visual_description": "A silver-coloured spiral-ribbed hose arranged in an oval loop with both fittings grouped at one end.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/505.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "506",
+    "product_name": "Smooth silver-coloured shower hose",
+    "attributes": {
+      "colour": "silver"
+    },
+    "category": "shower hose",
+    "visual_description": "A silver-coloured hose with a smooth exterior, shown in an open coil with a cylindrical fitting at each end.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/506.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "601",
+    "product_name": "Round silver-cap slotted basin waste",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round"
+    },
+    "category": "basin waste",
+    "visual_description": "A round flat silver-coloured cap, a side opening in the cylindrical body, exposed threads and stacked light and dark rings.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/601.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "602",
+    "product_name": "Domed silver-cap slotted basin waste",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective"
+    },
+    "category": "basin waste",
+    "visual_description": "A broad domed silver-coloured cap over a bright flange, with a rectangular side opening and a pale ring below the threaded body.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/602.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "603",
+    "product_name": "Round white-cap basin waste",
+    "attributes": {
+      "colour": "white",
+      "shape": "round"
+    },
+    "category": "basin waste",
+    "visual_description": "A round white cap over a bright flange, exposed threads and a pale ring with a brass-coloured edge beneath it.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/603.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "604",
+    "product_name": "Short round silver-cap basin waste",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round"
+    },
+    "category": "basin waste",
+    "visual_description": "A short cylindrical fitting with a flat silver-coloured round cap, stacked dark and pale rings and a threaded lower end.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/604.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "605",
+    "product_name": "Round-cap basin waste with black collar",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective"
+    },
+    "category": "basin waste",
+    "visual_description": "A round silver-coloured cap above a wide bright flange and smooth-sided upper body, with a broad black collar above the threaded end.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/605.jpg",
+    "product_url": null,
+    "compatibility": null
+  },
+  {
+    "product_id": "606",
+    "product_name": "Round-cap basin waste with long threaded body",
+    "attributes": {
+      "colour": "silver",
+      "shape": "round",
+      "finish": "reflective"
+    },
+    "category": "basin waste",
+    "visual_description": "A round silver-coloured cap and flange above a long threaded body, with pale and black rings around the middle.",
+    "manufacturer": null,
+    "sku": null,
+    "image_path": "data/images/606.jpg",
+    "product_url": null,
+    "compatibility": null
+  }
+]
