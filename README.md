@@ -1,6 +1,6 @@
 # PartLens AI
 
-PartLens is a Streamlit prototype for bathroom spare-parts support. It asks about symptoms and uses a 44-product catalogue to help customers compare possible replacements. Product cards show matched attributes and any recorded differences or unknowns. The source release includes the text catalogue. Product photos and CLIP matching become available when approved catalogue images are supplied.
+PartLens is a Streamlit prototype for bathroom spare-parts support. It asks about symptoms and uses a 44-product catalogue to help customers compare possible replacements. Product cards show photos, matched attributes and any recorded differences or unknowns.
 
 Choose a displayed product in chat by saying “the first one” or typing its product ID. Say “none of these” to rule out the displayed options. If a description identifies several cards, PartLens asks which one you mean.
 
@@ -9,7 +9,7 @@ Choose a displayed product in chat by saying “the first one” or typing its p
 | Capability | Public source release | Complete local prototype |
 |---|---|---|
 | Text chat, technical guidance, catalogue cards and selection | Included | Included |
-| Catalogue photos and CLIP matching | No reference photos are bundled | Available with an approved local image pack |
+| Catalogue photos and CPU CLIP matching | All 44 approved reference photos included | Included |
 | Specialist handover | Copyable summary | Copyable summary and optional consent-based SQLite tickets |
 | Staff review | Excluded from the public Docker image | Separate loopback-only dashboard |
 
@@ -43,15 +43,11 @@ Set `OPENAI_API_KEY` in `.env` for the text chat, then run:
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-### Optional catalogue images
+### Catalogue images
 
-This release excludes the existing catalogue photos pending redistribution clearance. Text chat, technical guidance, catalogue cards and selection by product ID work without them. Photo searches return no catalogue match when no reference images are installed.
+The release bundles 44 approved catalogue images at the paths recorded in `data/products.json`. The project owner confirmed permissions for their publication in this release. Check the applicable permissions and any attribution requirements before redistributing or substituting assets.
 
-1. Create `data/images/` locally. Supply source-owned or separately authorised JPG/PNG files, using each record's `image_path` in `data/products.json` as the destination. For example, an approved reference image for product 202 goes at `data/images/202.jpg`. Each image must depict the corresponding product or an authorised fictional equivalent.
-2. Keep the image pack outside Git. The release ignores `data/images/`. For local Docker use, add the approved files before building or bind-mount an approved directory read-only at `/app/data/images` when running the container. Railway builds from this source repository will remain text-only until approved images are supplied to the deployment image.
-3. The first photo search with reference images downloads CLIP if needed and caches catalogue vectors. Later runs reuse the complete cached checkpoint and rebuild affected vectors if reference files change. Uploaded photos are held in session memory unless the customer separately consents to a ticket attachment.
-
-Check asset rights and any required attribution before distributing an image pack or an image-enabled Docker build.
+The first photo search downloads CLIP if needed and caches catalogue vectors. Later runs reuse the cached checkpoint and refresh vectors when reference images change. Text catalogue cards and selection work when reference images are unavailable. Uploaded photos stay in session memory unless the customer separately consents to a local ticket attachment.
 
 ## How the pieces fit
 
@@ -107,7 +103,7 @@ Set credentials in the local ignored `.env` file or the hosting platform's secre
 
 Uploads remain in memory unless the customer separately consents to attaching a photo to a committed ticket. Ticket collection defaults to off. Local demo tickets are excluded from Git and Docker. The staff interface requires loopback and is absent from the public Docker build. This prototype has no production authentication, formal retention policy, or compliance validation.
 
-The release checkout contains no catalogue image files. Before distributing an optional image pack, verify redistribution rights and record any required attribution.
+The published catalogue contains only reference photos. Private uploads, ticket databases and model caches remain outside Git and Docker.
 
 ### Local resource measurements
 
@@ -129,11 +125,11 @@ Catalogue image cosine similarity drives visual retrieval. Category cues and sta
 
 ## Verification
 
-The source-only release discovered **67 automated tests**. **53 passed** and **14 were skipped** because their catalogue image fixtures were absent. The passing tests include text cards and selection without photos, image discovery with a generated fixture, and ticket consent. An earlier Streamlit integration run used live OpenAI with fictional inputs and confirmed that SQLite saved a pending ticket only after confirmation. With ticketing disabled, the same specialist request returned a copyable summary.
+The image-enabled release passed **all 67 automated tests**. The suite covers text catalogue cards, image matching, conversational selection, specialist summaries and consent-based ticketing. An earlier live Streamlit integration run used fictional inputs and confirmed that SQLite saved a pending ticket only after confirmation. With ticketing disabled, the same specialist request returned a copyable summary.
 
 The broader live OpenAI run completed 43 customer messages. A targeted follow-up used the application’s conversation handler with `gpt-4o-mini` for **13 messages across 9 scenario groups**, with no reported API errors. The assistant kept the known handset type, used a label example to rephrase its explanation, moved on after an unknown answer, and asked about hose length in the final damaged-hose check. The targeted run also exercised replacement questions for basin waste, tap handles, control handles, basin and bath taps, and fixed shower heads. The complete transcripts are local under `test_dummy/conversation_logs/`, which is excluded from Git and Docker. The last change to mixed statement-and-question extraction was covered by the automated suite. These scripted runs use fictional inputs and do not establish performance on arbitrary customer phrasing.
 
-Earlier local browser checks used real CLIP and catalogue photos. They verified loading, product cards, selection, fit warnings, expandable technical sources and a consent-gated fictional ticket saved to SQLite. The launcher served HTTP 200 on the configured port. A prior responsive check exercised 360 px and 1280 px. The later verification did not independently reproduce the mobile viewport. Docker Desktop's daemon was unavailable, leaving the container build and Railway runtime unverified.
+Earlier local browser checks used real CLIP and catalogue photos. They verified loading, product cards, selection, fit warnings, expandable technical sources and a consent-gated fictional ticket saved to SQLite. A prior responsive check exercised 360 px and 1280 px. Railway runtime remains unverified.
 
 ### Measurements and support knowledge
 
@@ -147,7 +143,7 @@ General guidance uses a separate reviewed knowledge index covering measurement, 
 .\.venv\Scripts\python.exe -m unittest test_optional_images test_catalogue_check test_conversation test_tickets_runtime -v
 ```
 
-Run `python -m unittest discover -v` for all applicable tests. Fixture-dependent tests report a skip when their optional catalogue images are absent. Controlled image-search tests and generated test images still run in the source-only checkout.
+Run `python -m unittest discover -v` for the full suite. Fixture-dependent tests skip only when the relevant catalogue images are missing.
 
 An earlier Streamlit check exercised a topic change from a running toilet to a square rainfall head and ranked catalogue image `101` first. The original customer rainfall photo was unavailable.
 

@@ -16,4 +16,16 @@ data/.product_embeddings.json
 /images/
 /test_dummy/
 *.log
-/data/images/
+# Keep catalogue photos versioned while excluding other files in that folder.
+/data/images/*
+!/data/images/[1-6][0-9][0-9].jpg
+!/data/images/BP001.jpg.jpeg
+!/data/images/BP002.jpg.jpeg
+!/data/images/DH001.jpg.jpeg
+!/data/images/DH002.jpg.jpeg
+!/data/images/HS001.jpg.jpeg
+!/data/images/HS002.jpg.jpeg
+!/data/images/SH001.jpg.jpeg
+!/data/images/SH002.jpg.jpeg
+!/data/images/TH001.jpg.jpeg
+!/data/images/TH002.jpg.jpeg
