@@ -1,5 +1,7 @@
 # PartLens AI
 
+**Live demo** · [Open PartLens AI on Railway](https://partlens-ai-production.up.railway.app/)
+
 PartLens is a Streamlit prototype for bathroom spare-parts support. It asks about symptoms and uses a 44-product catalogue to help customers compare possible replacements. Product cards show photos, matched attributes and any recorded differences or unknowns.
 
 Choose a displayed product in chat by saying “the first one” or typing its product ID. Say “none of these” to rule out the displayed options. If a description identifies several cards, PartLens asks which one you mean.
@@ -85,9 +87,9 @@ Ask for a copyable specialist summary at any time. With ticket collection enable
 
 ## Railway deployment
 
-This configuration is ready for a deployment attempt after approval. A public demo should leave `PARTLENS_ENABLE_TICKETS=0`. The staff interface requires an explicit loopback bind and blocks Railway environments. Real customer data requires authenticated staff access, retention controls, and an approved privacy workflow.
+The public demo is deployed on Railway with ticket collection disabled. Keep `PARTLENS_ENABLE_TICKETS=0` for public deployments. The staff interface requires an explicit loopback bind and blocks Railway environments. Real customer data requires authenticated staff access, retention controls, and an approved privacy workflow.
 
-1. After approval, connect the repository to a Railway service. Railway detects the root `Dockerfile`. Use one replica with SQLite and a volume. [Railway Dockerfiles](https://docs.railway.com/builds/dockerfiles)
+1. For a new environment, connect the repository to a Railway service. Railway detects the root `Dockerfile`. Use one replica if SQLite is enabled in a trusted environment. [Railway Dockerfiles](https://docs.railway.com/builds/dockerfiles)
 2. Set `OPENAI_API_KEY` in Railway Variables using a fresh key. Leave Railway's assigned `PORT` in place. `serve.py` binds to `0.0.0.0:$PORT`. The configured HTTP health endpoint, `/_stcore/health`, verifies the server starts. It does not warm CLIP or test OpenAI. [Railway healthchecks](https://docs.railway.com/deployments/healthchecks)
 3. For a persistent model and catalogue cache, attach an approved volume at `/var/lib/partlens`. Railway exposes that path through `RAILWAY_VOLUME_MOUNT_PATH`. By default both embedding caches and the CLIP checkpoint use that volume. If ticketing is separately enabled for a trusted environment, SQLite and consented photos also use the mount. Keep the mount separate from `/app/data`, which contains the catalogue. [Railway volumes](https://docs.railway.com/volumes)
 4. Budget volume space for CLIP weights and growth. The first photo on a fresh install needs network access to Hugging Face. If the volume is too small for weights, set `PARTLENS_CACHE_DIR=/tmp/partlens-clip` to keep that cache ephemeral. It will then rebuild after a redeploy. Use the measured local memory as a starting point for sizing, and verify actual Railway memory before enabling photo traffic.
@@ -117,7 +119,7 @@ Measured on the Windows development host, with a cached checkpoint and 44 cached
 | Three subsequent searches | 0.215–0.241 s |
 | Warm matcher working set | 840.6 MiB |
 
-These are host measurements, not Railway memory or latency figures. The health timing excludes the first browser session. A fresh deployment also needs time and disk space to download the checkpoint. The local Docker daemon was unavailable, so the Docker build and Railway runtime have not been verified.
+These figures describe the Windows development host. The health timing excludes the first browser session. A fresh deployment also needs time and disk space to download the checkpoint. Railway memory headroom under cold starts and concurrent photo requests remains unverified.
 
 ## Visual matching
 
@@ -125,11 +127,21 @@ Catalogue image cosine similarity drives visual retrieval. Category cues and sta
 
 ## Verification
 
-The image-enabled release passed **all 67 automated tests**. The suite covers text catalogue cards, image matching, conversational selection, specialist summaries and consent-based ticketing. An earlier live Streamlit integration run used fictional inputs and confirmed that SQLite saved a pending ticket only after confirmation. With ticketing disabled, the same specialist request returned a copyable summary.
+| Check | Verified result |
+|---|---|
+| Automated suite | **67 passed**, with no failures or skips. |
+| Catalogue | All **44 approved reference images** are included. |
+| Local Linux Docker | Image built successfully and Streamlit returned HTTP 200 in **3.32 seconds**. |
+| Railway | The deployed public app loaded successfully in a browser. Live OpenAI chat and text retrieval worked, and the returned product images loaded. |
+| Deployed photo matching | An uploaded catalogue photo ranked product `202` first on both attempts. |
+| Deployed selection and fit | “The first one” selected `SH001`. The fit response retained the selected ID and reported the missing thread and compatibility specifications. |
+| Deployed specialist handover | A specialist request produced a copyable summary. The public app reported that ticket collection was disabled and that no ticket was created. |
+
+An earlier local integration run with fictional inputs confirmed that SQLite saved a pending ticket only after confirmation.
 
 The broader live OpenAI run completed 43 customer messages. A targeted follow-up used the application’s conversation handler with `gpt-4o-mini` for **13 messages across 9 scenario groups**, with no reported API errors. The assistant kept the known handset type, used a label example to rephrase its explanation, moved on after an unknown answer, and asked about hose length in the final damaged-hose check. The targeted run also exercised replacement questions for basin waste, tap handles, control handles, basin and bath taps, and fixed shower heads. The complete transcripts are local under `test_dummy/conversation_logs/`, which is excluded from Git and Docker. The last change to mixed statement-and-question extraction was covered by the automated suite. These scripted runs use fictional inputs and do not establish performance on arbitrary customer phrasing.
 
-Earlier local browser checks used real CLIP and catalogue photos. They verified loading, product cards, selection, fit warnings, expandable technical sources and a consent-gated fictional ticket saved to SQLite. A prior responsive check exercised 360 px and 1280 px. Railway runtime remains unverified.
+Earlier local browser checks exercised expandable technical sources and responsive layouts at 360 px and 1280 px.
 
 ### Measurements and support knowledge
 
@@ -159,3 +171,13 @@ An earlier retrieval benchmark used the real CLIP checkpoint (`openai/clip-vit-b
 The unrelated controls were scikit-learn’s bundled `china.jpg` and `flower.jpg`, a solid orange image, and a seeded RGB noise image. The original customer rainfall photo was unavailable and was excluded from the counts. The seven fixed shower-head catalogue images were included.
 
 The catalogue cases reuse indexed photos, so these results check retrieval and category routing. They do not measure accuracy on new customer photos. The negative set is small, and basin and bath taps can still look similar when the fixture context is cropped or missing. The score thresholds are heuristics, and visual evidence cannot verify installation compatibility.
+
+Conversational selection occasionally needs a second attempt. If a natural-language reference does not select the intended card, restate the choice using its displayed product ID. Accuracy on independent customer photos and Railway memory headroom remain unverified.
+
+## Future development
+
+- Integrate a business catalogue with maintained product records and authorised imagery.
+- Add manufacturer-verified connection and fit specifications with source references.
+- Improve conversational memory for product references, corrections and topic changes.
+- Add authenticated specialist access, role-based permissions and retention controls before enabling public ticket collection.
+- Profile Railway cold starts, cache reuse and concurrent photo requests, then optimise latency and memory using those measurements.
